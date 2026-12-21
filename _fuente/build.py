@@ -172,7 +172,7 @@ def page(fname, title, desc, body, ld=None):
         <li><a href="https://www.uescuelalibre.cr/" rel="noopener">Universidad Escuela Libre de Derecho</a></li>
       </ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="yr">{date.today().year}</span> Fernando Castillo Víquez. Todos los derechos reservados.</span><span>Diseño y desarrollo: <a href="https://leoguillen.com" rel="noopener">Leo Guillén</a></span></div>
+    <div class="foot-bottom"><span>© <span id="yr">{date.today().year}</span> Fernando Castillo Víquez. Todos los derechos reservados.</span><span>Diseño y desarrollo: <a href="https://erplexia.com" rel="noopener">ERPLEXIA</a></span></div>
   </div>
 </footer>
 <script src="/assets/js/main.js?v={VER}" defer></script>
