@@ -107,7 +107,6 @@ PERSON_LD = {
 def page(fname, title, desc, body, ld=None):
     cur = fname
     menu = "".join(f'<li><a href="/{h if h!="index.html" else ""}"{" aria-current=\"page\"" if h==cur else ""}>{n}</a></li>' for h, n in NAV)
-    menu += f'<li><a class="cta" href="/contacto.html"{" aria-current=\"page\"" if cur=="contacto.html" else ""}>Contacto</a></li>'
     S = seo.PAGES[fname]
     title, desc = S["title"], S["desc"]
     canon = seo.url(fname)
@@ -165,7 +164,7 @@ def page(fname, title, desc, body, ld=None):
         <p>Presidente de la Sala Constitucional de la Corte Suprema de Justicia de Costa Rica. Doctor en Derecho, catedrático y conferencista.</p>
         <p style="font-size:.82rem">Sitio personal de carácter académico e informativo. Las resoluciones oficiales se consultan en el sitio de la <a href="https://salaconstitucional.poder-judicial.go.cr/" rel="noopener">Sala Constitucional</a> y en <a href="https://nexuspj.poder-judicial.go.cr/" rel="noopener">Nexus PJ</a>.</p>
       </div>
-      <div><h4>Secciones</h4><ul>{"".join(f'<li><a href="/{h if h!="index.html" else ""}">{n}</a></li>' for h,n in NAV)}<li><a href="/contacto.html">Contacto</a></li></ul></div>
+      <div><h4>Secciones</h4><ul>{"".join(f'<li><a href="/{h if h!="index.html" else ""}">{n}</a></li>' for h,n in NAV)}</ul></div>
       <div><h4>Enlaces institucionales</h4><ul>
         <li><a href="https://salaconstitucional.poder-judicial.go.cr/" rel="noopener">Sala Constitucional</a></li>
         <li><a href="https://pj.poder-judicial.go.cr/" rel="noopener">Poder Judicial de Costa Rica</a></li>
@@ -273,12 +272,7 @@ def build_index():
 <section class="block"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Obras</div><h2>Libros destacados</h2></div><a class="btn btn-ink" href="/publicaciones.html">Ver todas</a></div>
   <div class="grid-4">{"".join(book_card(b) for b in feat)}</div>
-</div></section>
-
-<section class="block alt"><div class="wrap"><div class="cta-band reveal">
-  <div><h2>Conferencias, academia y prensa</h2><p>Invitaciones a foros, actividades académicas y solicitudes de medios.</p></div>
-  <a class="btn btn-gold" href="/contacto.html">Escribir un mensaje</a>
-</div></div></section>'''
+</div></section>'''
     return page("index.html", "Fernando Castillo Víquez | Presidente de la Sala Constitucional de Costa Rica",
                 "Sitio oficial de Fernando Castillo Víquez, presidente de la Sala Constitucional de Costa Rica: trayectoria, publicaciones, conferencias y prensa.", body)
 
@@ -491,30 +485,6 @@ def videos_block():
     return f'''<section class="block"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Videos</div><h2>Entrevistas en video</h2></div></div>
 <div class="grid-2" style="align-items:start">{cards}</div></div></section>'''
 
-def build_contacto():
-    body = hero("Contacto", "Escríbale al despacho académico",
-                "Para invitaciones a conferencias, actividades académicas, publicaciones y solicitudes de prensa.", "Contacto")
-    body += '''<section class="block"><div class="wrap grid-2" style="align-items:start">
-<div>
-<h2>¿En qué podemos ayudarle?</h2>
-<p class="lead">Complete el formulario y su mensaje llegará directamente. Se responderá a la brevedad posible.</p>
-<div class="notice" style="margin:26px 0"><b>Importante:</b> por la naturaleza del cargo, no se atienden por este medio consultas sobre expedientes, recursos en trámite ni solicitudes de criterio jurídico. Para gestiones ante la Sala Constitucional utilice los <a href="https://salaconstitucional.poder-judicial.go.cr/" rel="noopener">canales oficiales del Poder Judicial</a>.</div>
-<figure style="margin:0"><img src="/assets/img/sala-constitucional.webp" alt="Magistradas y magistrados de la Sala Constitucional de Costa Rica en su sala de sesiones" loading="lazy" width="1440" height="960" style="border-radius:14px;box-shadow:var(--shadow)"><figcaption class="note" style="border:0;margin-top:10px;padding:0">Integrantes de la Sala Constitucional de la Corte Suprema de Justicia de Costa Rica.</figcaption></figure>
-</div>
-<form class="form" id="contact-form" novalidate>
-  <div class="row"><div><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" required autocomplete="name"></div>
-  <div><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required autocomplete="email"></div></div>
-  <div class="row"><div><label for="institucion">Institución (opcional)</label><input id="institucion" name="institucion" autocomplete="organization"></div>
-  <div><label for="asunto">Asunto</label><select id="asunto" name="asunto"><option>Invitación a conferencia o foro</option><option>Actividad académica</option><option>Prensa / entrevista</option><option>Publicaciones</option><option>Otro</option></select></div></div>
-  <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required></textarea></div>
-  <div class="hp" aria-hidden="true"><label for="website">No completar</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-  <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-  <button class="btn btn-ink" type="submit" style="justify-self:start">Enviar mensaje</button>
-</form>
-</div></section>'''
-    return page("contacto.html", "Contacto | Fernando Castillo Víquez",
-                "Contacto para invitaciones académicas, conferencias y prensa con Fernando Castillo Víquez.", body)
-
 def build_404():
     body = hero("Error 404", "Página no encontrada", "La dirección que buscó no existe o cambió con el nuevo sitio.", "404")
     body += '<section class="block"><div class="wrap"><a class="btn btn-ink" href="/">Volver al inicio</a></div></section>'
@@ -528,15 +498,14 @@ def main():
     for f in os.listdir(os.path.join(ROOT, "img")):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(PUB, "assets", "img", f))
     pages = {"index.html": build_index(), "trayectoria.html": build_trayectoria(), "publicaciones.html": build_publicaciones(),
-             "participaciones.html": build_participaciones(), "contexto-actual.html": build_prensa(), "contacto.html": build_contacto(), "404.html": build_404()}
+             "participaciones.html": build_participaciones(), "contexto-actual.html": build_prensa(), "404.html": build_404()}
     for n, h in pages.items():
         h = re.sub(r'href="/([a-z0-9\-]+)\.html(#[^"]*)?"', lambda m: f'href="/{m.group(1)}{m.group(2) or ""}"', h)
         open(os.path.join(PUB, n), "w", encoding="utf-8").write(h)
     today = date.today().isoformat()
     IMGS = {"index.html": [("retrato.webp", "Fernando Castillo Víquez, presidente de la Sala Constitucional"), ("conferencia.webp", "Fernando Castillo Víquez durante una intervención")],
-            "publicaciones.html": [(b["img"], "Portada del libro " + b["t"]) for b in BOOKS if b.get("img")],
-            "contacto.html": [("sala-constitucional.webp", "Integrantes de la Sala Constitucional de Costa Rica")]}
-    PRI = {"index.html": "1.0", "trayectoria.html": "0.9", "publicaciones.html": "0.9", "contexto-actual.html": "0.8", "participaciones.html": "0.7", "contacto.html": "0.5"}
+            "publicaciones.html": [(b["img"], "Portada del libro " + b["t"]) for b in BOOKS if b.get("img")]}
+    PRI = {"index.html": "1.0", "trayectoria.html": "0.9", "publicaciones.html": "0.9", "contexto-actual.html": "0.8", "participaciones.html": "0.7"}
     urls = ""
     for n in pages:
         if n == "404.html": continue
